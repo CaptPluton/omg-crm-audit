@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Экспресс-аудит продаж бьюти-бизнеса — OBGOLTS Media Group</title>
+  <meta name="description" content="5 вопросов. 1 минута. Честный диагноз вашей системы продаж. Бесплатный аудит от OBGOLTS Media Group." />
+  <meta property="og:title" content="Экспресс-аудит продаж бьюти-бизнеса" />
+  <meta property="og:description" content="5 вопросов. 1 минута. Узнайте, сколько денег вы теряете без CRM." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◈</text></svg>" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0A0A0A; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    button:hover, a:hover { opacity: 0.92; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0A0A0A; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,65,54,0.3); border-radius: 3px; }
+  </style>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useRef, useEffect } = React;
+
+    const questions = [
+      {
+        id: 1,
+        category: "КЛИЕНТЫ",
+        question: "Где хранятся контакты ваших клиентов прямо сейчас?",
+        options: [
+          { text: "В CRM-системе с полной историей визитов", score: 0 },
+          { text: "В Excel / Google Таблицах", score: 1 },
+          { text: "В телефоне администратора, тетради или «в голове»", score: 2 },
+        ],
+      },
+      {
+        id: 2,
+        category: "ЗАЯВКИ",
+        question: "Все входящие обращения (звонки, WhatsApp, DM, сайт) попадают в одно место?",
+        options: [
+          { text: "Да — единая система, ничего не теряется", score: 0 },
+          { text: "Частично — что-то ловим, что-то нет", score: 1 },
+          { text: "Нет — каждый канал живёт сам по себе", score: 2 },
+        ],
+      },
+      {
+        id: 3,
+        category: "ВОЗВРАТЫ",
+        question: "Напоминаете ли вы клиентам, что пора повторить процедуру?",
+        options: [
+          { text: "Автоматически — через CRM / рассылку", score: 0 },
+          { text: "Вручную, когда вспомним", score: 1 },
+          { text: "Нет — ждём, пока сами придут", score: 2 },
+        ],
+      },
+      {
+        id: 4,
+        category: "АНАЛИТИКА",
+        question: "Знаете ли вы, ОТКУДА приходят клиенты и сколько стоит каждый из них?",
+        options: [
+          { text: "Да — вижу источник и стоимость в отчёте", score: 0 },
+          { text: "Примерно понимаю, но не считаю системно", score: 1 },
+          { text: "Понятия не имею, какой канал приносит деньги", score: 2 },
+        ],
+      },
+      {
+        id: 5,
+        category: "КОНТРОЛЬ",
+        question: "Если вы уедете на неделю — продажи и запись будут работать так же?",
+        options: [
+          { text: "Да — процессы работают без меня", score: 0 },
+          { text: "Скорее да, но контроль просядет", score: 1 },
+          { text: "Всё поплывёт — без меня хаос", score: 2 },
+        ],
+      },
+    ];
+
+    const getResult = (score) => {
+      if (score <= 3) {
+        return {
+          level: "НЕПЛОХО",
+          color: "#4ADE80",
+          title: "У вас есть база — и это уже круто",
+          text: "Ваш отдел продаж работает лучше, чем у большинства в бьюти. Подписывайтесь на наш Telegram-канал — там мы делимся продвинутыми стратегиями роста, кейсами и инсайтами для тех, кто уже на уровне.",
+          cta: "ПОДПИСАТЬСЯ НА КАНАЛ →",
+          ctaLink: "https://t.me/obgolts_media_group",
+        };
+      }
+      if (score <= 7) {
+        return {
+          level: "ТРЕВОЖНО",
+          color: "#FB923C",
+          title: "Вы теряете деньги прямо сейчас",
+          text: "Клиенты уходят, заявки теряются, повторные продажи не работают. Это не проблема сотрудников — это проблема системы. Мы подготовили материалы, которые помогут закрыть эти дыры.",
+          cta: "СМОТРЕТЬ РАЗБОР НА YOUTUBE →",
+          ctaLink: "https://www.youtube.com/channel/UCPMHuFqy7mnMZc_hx8tf-5A",
+          cta2: "ЗАБРАТЬ ГАЙД В TELEGRAM →",
+          cta2Link: "https://t.me/obgolts_media_group",
+        };
+      }
+      return {
+        level: "КРИТИЧНО",
+        color: "#EF4444",
+        title: "У вас не отдел продаж — у вас лотерея",
+        text: "Каждый день без системы — это потерянные клиенты, деньги и нервы. Масштабировать это невозможно. Вам нужна CRM не «когда-нибудь», а вчера. Мы собрали пошаговый разбор, с чего начать.",
+        cta: "СМОТРЕТЬ РАЗБОР НА YOUTUBE →",
+        ctaLink: "https://www.youtube.com/channel/UCPMHuFqy7mnMZc_hx8tf-5A",
+        cta2: "ЗАБРАТЬ ГАЙД В TELEGRAM →",
+        cta2Link: "https://t.me/obgolts_media_group",
+      };
+    };
+
+    const categoryIcons = {
+      "КЛИЕНТЫ": "01",
+      "ЗАЯВКИ": "02",
+      "ВОЗВРАТЫ": "03",
+      "АНАЛИТИКА": "04",
+      "КОНТРОЛЬ": "05",
+    };
+
+    function CRMAudit() {
+      const [answers, setAnswers] = useState({});
+      const [showResult, setShowResult] = useState(false);
+      const [hoveredOption, setHoveredOption] = useState(null);
+      const resultRef = useRef(null);
+
+      const totalAnswered = Object.keys(answers).length;
+      const totalScore = Object.values(answers).reduce((sum, s) => sum + s, 0);
+      const maxScore = questions.length * 2;
+      const allAnswered = totalAnswered === questions.length;
+
+      useEffect(() => {
+        if (showResult && resultRef.current) {
+          resultRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, [showResult]);
+
+      const handleAnswer = (qId, score) => {
+        setAnswers((prev) => ({ ...prev, [qId]: score }));
+        setShowResult(false);
+      };
+
+      const result = getResult(totalScore);
+
+      const severityColors = ["#4ADE80", "#FB923C", "#EF4444"];
+
+      return (
+        <div style={{ minHeight: "100vh", background: "#0A0A0A", color: "#F5F5F0", fontFamily: "'Helvetica Neue', 'Arial', sans-serif" }}>
+
+          {/* Header */}
+          <div style={{ borderBottom: "1px solid rgba(255,255,255,0.06)", padding: "36px 24px 30px", textAlign: "center" }}>
+            <div style={{ fontSize: "11px", letterSpacing: "4px", color: "#FF4136", marginBottom: "18px", fontWeight: 600 }}>
+              OBGOLTS MEDIA GROUP
+            </div>
+            <h1 style={{ fontSize: "clamp(24px, 5vw, 36px)", fontWeight: 300, letterSpacing: "-0.5px", lineHeight: 1.2, margin: "0 0 14px", maxWidth: "560px", marginLeft: "auto", marginRight: "auto" }}>
+              Экспресс-аудит продаж<br />
+              <span style={{ color: "#FF4136", fontWeight: 600 }}>бьюти-бизнеса</span>
+            </h1>
+            <p style={{ fontSize: "14px", color: "rgba(245,245,240,0.4)", maxWidth: "400px", margin: "0 auto", lineHeight: 1.6 }}>
+              5 вопросов. 1 минута. Честный диагноз.
+            </p>
+          </div>
+
+          {/* Progress */}
+          <div style={{ position: "sticky", top: 0, zIndex: 100, background: "#0A0A0A", borderBottom: "1px solid rgba(255,255,255,0.04)", padding: "14px 24px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", maxWidth: "600px", margin: "0 auto" }}>
+              {questions.map((q) => (
+                <div
+                  key={q.id}
+                  style={{
+                    flex: 1, height: "3px", borderRadius: "2px",
+                    background: answers[q.id] !== undefined ? severityColors[answers[q.id]] : "rgba(255,255,255,0.06)",
+                    transition: "all 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Questions */}
+          <div style={{ maxWidth: "600px", margin: "0 auto", padding: "12px 24px 40px" }}>
+            {questions.map((q, qIdx) => (
+              <div
+                key={q.id}
+                style={{
+                  marginTop: qIdx === 0 ? "24px" : "20px", marginBottom: "20px", padding: "22px 20px",
+                  background: answers[q.id] !== undefined ? "rgba(255,255,255,0.02)" : "rgba(255,255,255,0.012)",
+                  border: `1px solid ${answers[q.id] !== undefined ? "rgba(255,65,54,0.12)" : "rgba(255,255,255,0.04)"}`,
+                  borderRadius: "4px", transition: "all 0.3s ease",
+                }}
+              >
+                <div style={{ display: "flex", gap: "14px", marginBottom: "16px", alignItems: "flex-start" }}>
+                  <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", minWidth: "28px" }}>
+                    <span style={{ fontSize: "18px", fontWeight: 200, color: "rgba(255,65,54,0.35)", lineHeight: 1 }}>
+                      {categoryIcons[q.category]}
+                    </span>
+                    <span style={{ fontSize: "7px", letterSpacing: "1.5px", color: "rgba(245,245,240,0.2)", fontWeight: 600, textAlign: "center", lineHeight: 1.1 }}>
+                      {q.category}
+                    </span>
+                  </div>
+                  <p style={{ fontSize: "15px", lineHeight: 1.55, margin: 0, color: "#F5F5F0", fontWeight: 400, paddingTop: "1px" }}>
+                    {q.question}
+                  </p>
+                </div>
+
+                <div style={{ display: "flex", flexDirection: "column", gap: "6px", paddingLeft: "42px" }}>
+                  {q.options.map((opt, optIdx) => {
+                    const isSelected = answers[q.id] === opt.score;
+                    const isHovered = hoveredOption === `${q.id}-${optIdx}`;
+                    return (
+                      <button
+                        key={optIdx}
+                        onClick={() => handleAnswer(q.id, opt.score)}
+                        onMouseEnter={() => setHoveredOption(`${q.id}-${optIdx}`)}
+                        onMouseLeave={() => setHoveredOption(null)}
+                        style={{
+                          display: "flex", alignItems: "flex-start", gap: "10px", padding: "10px 12px",
+                          background: isSelected ? "rgba(255,65,54,0.07)" : isHovered ? "rgba(255,255,255,0.025)" : "transparent",
+                          border: `1px solid ${isSelected ? "rgba(255,65,54,0.2)" : "rgba(255,255,255,0.04)"}`,
+                          borderRadius: "3px", cursor: "pointer", textAlign: "left",
+                          color: isSelected ? "#F5F5F0" : "rgba(245,245,240,0.55)",
+                          fontSize: "13px", lineHeight: 1.5, transition: "all 0.2s ease", width: "100%",
+                        }}
+                      >
+                        <div style={{
+                          width: "14px", height: "14px", borderRadius: "50%",
+                          border: `1.5px solid ${isSelected ? severityColors[optIdx] : "rgba(255,255,255,0.15)"}`,
+                          flexShrink: 0, marginTop: "2px",
+                          display: "flex", alignItems: "center", justifyContent: "center",
+                          transition: "all 0.2s ease",
+                        }}>
+                          {isSelected && (
+                            <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: severityColors[optIdx] }} />
+                          )}
+                        </div>
+                        {opt.text}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+
+            {/* Submit */}
+            <div style={{ textAlign: "center", marginTop: "28px" }}>
+              <button
+                onClick={() => allAnswered && setShowResult(true)}
+                disabled={!allAnswered}
+                style={{
+                  padding: "16px 48px",
+                  background: allAnswered ? "linear-gradient(135deg, #FF4136, #E8380D)" : "rgba(255,255,255,0.04)",
+                  color: allAnswered ? "#fff" : "rgba(245,245,240,0.2)",
+                  border: "none", borderRadius: "3px", fontSize: "12px",
+                  letterSpacing: "3px", fontWeight: 600,
+                  cursor: allAnswered ? "pointer" : "default",
+                  transition: "all 0.3s ease", textTransform: "uppercase",
+                }}
+              >
+                {allAnswered
+                  ? "ПОКАЗАТЬ РЕЗУЛЬТАТ"
+                  : `ОСТАЛОСЬ ${questions.length - totalAnswered} ИЗ ${questions.length}`}
+              </button>
+            </div>
+
+            {/* Result */}
+            {showResult && (
+              <div
+                ref={resultRef}
+                style={{
+                  marginTop: "40px", padding: "32px 28px",
+                  background: "rgba(255,255,255,0.02)",
+                  border: `1px solid ${result.color}22`,
+                  borderRadius: "4px", animation: "fadeIn 0.6s ease",
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "20px" }}>
+                  <div>
+                    <div style={{ fontSize: "10px", letterSpacing: "3px", color: result.color, marginBottom: "8px", fontWeight: 600 }}>
+                      ВАШ РЕЗУЛЬТАТ — {result.level}
+                    </div>
+                    <div style={{ fontSize: "48px", fontWeight: 200, color: result.color, lineHeight: 1 }}>
+                      {totalScore}
+                      <span style={{ fontSize: "18px", color: "rgba(245,245,240,0.2)" }}> / {maxScore}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Score bar */}
+                <div style={{ display: "flex", gap: "6px", marginBottom: "24px" }}>
+                  {Array.from({ length: maxScore }).map((_, i) => (
+                    <div
+                      key={i}
+                      style={{
+                        flex: 1, height: "4px", borderRadius: "2px",
+                        background: i < totalScore ? result.color : "rgba(255,255,255,0.06)",
+                        transition: "all 0.4s ease", transitionDelay: `${i * 60}ms`,
+                      }}
+                    />
+                  ))}
+                </div>
+
+                <h3 style={{ fontSize: "18px", fontWeight: 500, margin: "0 0 12px", lineHeight: 1.3 }}>
+                  {result.title}
+                </h3>
+                <p style={{ fontSize: "14px", lineHeight: 1.7, color: "rgba(245,245,240,0.55)", margin: "0 0 28px" }}>
+                  {result.text}
+                </p>
+
+                <div style={{ padding: "20px", background: "rgba(255,65,54,0.05)", border: "1px solid rgba(255,65,54,0.1)", borderRadius: "3px", textAlign: "center" }}>
+                  <div style={{ fontSize: "10px", letterSpacing: "3px", color: "#FF4136", marginBottom: "10px", fontWeight: 600 }}>
+                    СЛЕДУЮЩИЙ ШАГ
+                  </div>
+                  <p style={{ fontSize: "14px", color: "rgba(245,245,240,0.65)", margin: "0 0 16px", lineHeight: 1.6 }}>
+                    {result.cta2
+                      ? "Выберите удобный формат:"
+                      : "Присоединяйтесь — делимся кейсами, стратегиями и инструментами для роста бьюти-бизнеса"}
+                  </p>
+                  <div style={{ display: "flex", flexDirection: "column", gap: "10px", alignItems: "center" }}>
+                    <a
+                      href={result.ctaLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: "inline-block", padding: "14px 36px",
+                        background: "linear-gradient(135deg, #FF4136, #E8380D)",
+                        color: "#fff", border: "none", borderRadius: "3px",
+                        fontSize: "12px", letterSpacing: "2px", fontWeight: 600,
+                        cursor: "pointer", textTransform: "uppercase", textDecoration: "none",
+                        width: "fit-content",
+                      }}
+                    >
+                      {result.cta}
+                    </a>
+                    {result.cta2 && (
+                      <a
+                        href={result.cta2Link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          display: "inline-block", padding: "14px 36px",
+                          background: "transparent",
+                          color: "rgba(245,245,240,0.6)",
+                          border: "1px solid rgba(255,255,255,0.1)",
+                          borderRadius: "3px", fontSize: "12px", letterSpacing: "2px",
+                          fontWeight: 600, cursor: "pointer", textTransform: "uppercase",
+                          textDecoration: "none", width: "fit-content", transition: "all 0.2s ease",
+                        }}
+                      >
+                        {result.cta2}
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Footer */}
+            <div style={{ textAlign: "center", marginTop: "40px", paddingBottom: "28px", borderTop: "1px solid rgba(255,255,255,0.04)", paddingTop: "20px" }}>
+              <div style={{ fontSize: "10px", letterSpacing: "3px", color: "rgba(245,245,240,0.12)" }}>
+                © OBGOLTS MEDIA GROUP
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<CRMAudit />);
+  </script>
+</body>
+</html>
